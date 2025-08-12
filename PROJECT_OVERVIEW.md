@@ -1,180 +1,212 @@
-# NCM Business Portfolio - Project Overview
+# 🖥️ English Program in Yerucham - Project Overview
 
 ## 🎯 Project Summary
 
-**NCM Business Portfolio** is a modern, full-stack web application built as a production-ready boilerplate for business portfolio and dashboard applications. It combines Next.js 14, Clerk authentication, MongoDB Atlas, and beautiful UI components to create a comprehensive business management platform.
+**English Program in Yerucham** is a comprehensive bilingual website designed to showcase and support the English language education program in Yerucham, Israel. The platform serves multiple audiences: parents seeking information about the program, community members wanting to get involved, and educators requiring access to internal tools and resources.
 
 ## 🏗️ Architecture Overview
 
 ### **Technology Stack**
 - **Frontend**: Next.js 14 (App Router), React 19, TypeScript
 - **Styling**: TailwindCSS v4, ShadCN UI components
-- **Authentication**: Clerk (user management & auth)
+- **Authentication**: Google OAuth + Email/Password (Clerk)
 - **Database**: MongoDB Atlas with Mongoose ODM
-- **Charts**: Recharts-based custom components
+- **Internationalization**: i18n for Hebrew/English support
+- **Charts**: Recharts-based components for data visualization
 - **Icons**: Lucide React
 - **Deployment**: Vercel-ready configuration
 
 ### **Project Structure**
 ```
-ncm-bp/
+english-with-sara/
 ├── src/
 │   ├── app/                    # Next.js App Router pages
-│   │   ├── page.tsx           # Landing page
-│   │   ├── dashboard/         # Protected dashboard
-│   │   ├── projects/          # Project management
-│   │   ├── analytics/         # Data visualization
-│   │   ├── settings/          # User settings
+│   │   ├── page.tsx           # Homepage
+│   │   ├── about/             # About the Program
+│   │   ├── team/              # Our Team
+│   │   ├── programs/          # What We Do
+│   │   ├── impact/            # Program Impact
+│   │   ├── resources/         # Resources & Downloads
+│   │   ├── join-us/           # Get Involved
+│   │   ├── contact/           # Contact Us
+│   │   ├── dashboard/         # Protected educator dashboard
 │   │   ├── sign-in/           # Authentication pages
 │   │   └── sign-up/
 │   ├── components/            # Reusable UI components
-│   │   ├── charts/            # Chart components
+│   │   ├── charts/            # Data visualization
 │   │   ├── ui/                # ShadCN UI components
 │   │   ├── header.tsx         # Navigation header
 │   │   ├── sidebar.tsx        # Dashboard sidebar
+│   │   ├── language-toggle.tsx # Hebrew/English toggle
 │   │   └── theme-toggle.tsx   # Dark/light mode
 │   ├── lib/                   # Utility functions
 │   │   ├── dbConnect.ts       # MongoDB connection
-│   │   └── utils.ts           # Helper functions
+│   │   ├── utils.ts           # Helper functions
+│   │   └── i18n.ts            # Internationalization
 │   └── middleware.ts          # Route protection
 ├── public/                    # Static assets
+├── locales/                   # Hebrew/English translations
 ├── package.json               # Dependencies & scripts
 └── Configuration files        # Next.js, Tailwind, ESLint
 ```
 
 ## 🚀 Key Features
 
-### **1. Authentication System**
-- **Clerk Integration**: Complete user authentication flow
-- **Protected Routes**: Middleware-based route protection
-- **User Management**: Sign up, sign in, profile management
-- **Social Logins**: Support for multiple OAuth providers
+### **1. Public Information Portal**
+- **Bilingual Content**: Full Hebrew and English support with RTL layout
+- **Program Showcase**: Comprehensive information about educational offerings
+- **Team Profiles**: Staff bios and photos
+- **Impact Stories**: Statistics, testimonials, and success metrics
+- **Resource Downloads**: Free educational materials for families
+- **Contact Information**: Multiple ways to reach the program
 
-### **2. Dashboard & Analytics**
-- **Interactive Charts**: Area, Bar, Line, and Pie charts
-- **Real-time Data**: Sample data ready for real integration
-- **Responsive Design**: Mobile-first approach
-- **Dark/Light Theme**: System preference detection
+### **2. Educator Dashboard (Private)**
+- **Time Tracking**: Daily start/end time logging
+- **Budget Management**: Request submission and tracking
+- **Materials System**: Printables requests and feedback
+- **Calendar Management**: Program themes, holidays, meetings
+- **Student Management**: Lists, attendance, progress notes
+- **Assessment Tools**: Progress tracking and testing data
+- **Reporting System**: Exportable reports for supervisors/parents
 
-### **3. Project Management**
-- **Project Portfolio**: Create and manage business projects
-- **Activity Tracking**: User activity monitoring
-- **Status Management**: Project progress tracking
-- **Team Collaboration**: User assignment and roles
-
-### **4. Modern UI/UX**
-- **Glassmorphism Design**: Beautiful glass-like effects
-- **Responsive Layout**: Works on all device sizes
-- **Smooth Animations**: Hover effects and transitions
-- **Accessibility**: WAI-ARIA compliant components
-- **Color Scheme**: Bright yellow backgrounds with light blue accents and white cloud-like elements
-- **Design Inspiration**: Cheerful, educational-style design similar to "English in Yeruham" branding
+### **3. Authentication & Security**
+- **Dual Login Options**: Google OAuth and email/password
+- **Role-Based Access**: Educators vs. public users
+- **Secure Data**: Encrypted storage and communication
+- **Privacy Compliance**: Educational data protection standards
 
 ## 🔧 Implementation Details
 
 ### **Database Schema**
-- **MongoDB Atlas**: Cloud-hosted database
-- **Mongoose ODM**: Object Document Mapping
-- **Connection Pooling**: Optimized database connections
-- **Error Handling**: Robust connection management
+- **Users**: Authentication profiles and role management
+- **Students**: Personal information, class assignments, progress
+- **TimeTracking**: Daily work hours and attendance
+- **BudgetRequests**: Financial requests and approvals
+- **Materials**: Resource requests and feedback
+- **Assessments**: Student progress and testing data
+- **Calendar**: Program events and meetings
 
-### **Authentication Flow**
+### **Bilingual Implementation**
 ```typescript
-// Middleware protection
-export default clerkMiddleware((auth, req) => {
-  const isPublicRoute = createRouteMatcher([
-    '/sign-in(.*)', 
-    '/sign-up(.*)',
-    '/api/test-db(.*)'
-  ]);
-  
-  if (!isPublicRoute(req)) {
-    auth.protect(); // Protect private routes
+// i18n configuration for Hebrew/English
+const i18nConfig = {
+  defaultLocale: 'he',
+  locales: ['he', 'en'],
+  direction: {
+    he: 'rtl',
+    en: 'ltr'
   }
-  
-  return NextResponse.next();
-});
+};
+
+// Language toggle component
+<LanguageToggle 
+  currentLocale={locale} 
+  onLanguageChange={handleLanguageChange}
+/>
 ```
 
-### **Component Architecture**
-- **Atomic Design**: Reusable, composable components
-- **Props Interface**: TypeScript interfaces for all components
-- **State Management**: React hooks and context
-- **Performance**: Optimized rendering with Next.js
+### **Responsive Design System**
+- **Mobile-First**: Optimized for mobile devices
+- **Tablet Support**: Enhanced layouts for medium screens
+- **Desktop Experience**: Full-featured desktop interface
+- **Accessibility**: WAI-ARIA compliant components
 
 ## 📱 Pages & Routes
 
 ### **Public Routes**
-- `/` - Landing page with features showcase
-- `/sign-in` - User authentication
-- `/sign-up` - User registration
-- `/api/test-db` - Database connection test
+- `/` - Homepage with program introduction
+- `/about` - Program goals and philosophy
+- `/team` - Staff profiles and photos
+- `/programs` - Educational offerings and activities
+- `/impact` - Success stories and statistics
+- `/resources` - Downloadable materials
+- `/join-us` - Opportunities and involvement
+- `/contact` - Contact information and form
 
-### **Protected Routes**
-- `/dashboard` - Main dashboard with analytics
-- `/projects` - Project management interface
-- `/analytics` - Detailed data visualization
-- `/settings` - User profile and preferences
+### **Protected Routes (Educators)**
+- `/dashboard` - Main educator interface
+- `/time-tracker` - Daily time logging
+- `/budget-requests` - Financial request management
+- `/materials` - Resource requests and feedback
+- `/calendar` - Program and meeting schedules
+- `/students` - Student information management
+- `/assessments` - Progress tracking tools
+- `/reports` - Data export and reporting
 
-## 🎨 UI Components
+## 🎨 Design Requirements
 
-### **Chart Components**
-- **AreaChartComponent**: Growth over time visualization
-- **BarChartComponent**: Categorical data comparison
-- **LineChartComponent**: Multi-series line charts
-- **PieChartComponent**: Proportional data representation
+### **Visual Style**
+- **Educational Focus**: Child-friendly, approachable design
+- **Cultural Sensitivity**: Appropriate for diverse community
+- **Professional Quality**: Maintains credibility and trust
+- **Engaging Elements**: Visual interest for all age groups
 
-### **Layout Components**
-- **Header**: Responsive navigation with mobile drawer
-- **Sidebar**: Collapsible dashboard navigation
-- **ThemeToggle**: Dark/light mode switcher
-- **Card**: Glassmorphism-style content containers
+### **Color Palette**
+- **Primary Colors**: Bright, engaging educational colors
+- **Accent Colors**: Complementary tones for highlights
+- **Text Colors**: High contrast for readability
+- **Background Colors**: Clean, welcoming spaces
 
-### **Design System**
-- **Primary Colors**: Bright yellow (#FFD700) backgrounds for main sections
-- **Accent Colors**: Light blue (#87CEEB) for text and interactive elements
-- **Cloud Elements**: White, organic cloud-like shapes for content containers
-- **Typography**: Cheerful, friendly font choices with good readability
-- **Visual Style**: Educational, approachable design similar to learning platforms
+### **Typography**
+- **Hebrew Fonts**: RTL-optimized, readable fonts
+- **English Fonts**: Clear, accessible typefaces
+- **Hierarchy**: Clear heading and body text distinction
+- **Accessibility**: Adequate font sizes and spacing
 
 ## 🗄️ Database Integration
 
-### **Connection Management**
+### **MongoDB Collections**
 ```typescript
-// Optimized MongoDB connection with caching
-async function dbConnect() {
-  if (cached.conn) {
-    return cached.conn; // Return cached connection
-  }
-  
-  if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI, opts);
-  }
-  
-  cached.conn = await cached.promise;
-  return cached.conn;
+// User management
+interface User {
+  _id: ObjectId;
+  email: string;
+  name: string;
+  role: 'educator' | 'admin';
+  googleId?: string;
+  createdAt: Date;
+}
+
+// Student records
+interface Student {
+  _id: ObjectId;
+  name: string;
+  class: string;
+  age: number;
+  attendance: AttendanceRecord[];
+  progress: ProgressRecord[];
+}
+
+// Time tracking
+interface TimeRecord {
+  _id: ObjectId;
+  educatorId: ObjectId;
+  date: Date;
+  startTime: Date;
+  endTime?: Date;
+  notes?: string;
 }
 ```
 
-### **Data Models**
-- **User Profiles**: Authentication and user data
-- **Projects**: Business project information
-- **Analytics**: Performance metrics and data
-- **Activity**: User interaction tracking
+### **Data Security**
+- **Encryption**: All sensitive data encrypted at rest
+- **Access Control**: Role-based permissions
+- **Audit Logging**: Track all data access and changes
+- **Backup**: Regular automated backups
 
 ## 🔒 Security Features
 
 ### **Authentication Security**
-- **JWT Tokens**: Secure session management
-- **Route Protection**: Middleware-based access control
-- **Input Validation**: TypeScript and runtime validation
-- **Environment Variables**: Secure configuration management
+- **OAuth 2.0**: Secure Google integration
+- **Password Security**: Strong password requirements
+- **Session Management**: Secure token handling
+- **Rate Limiting**: Prevent brute force attacks
 
-### **Data Security**
-- **MongoDB Security**: Atlas security features
-- **Connection Encryption**: TLS/SSL connections
-- **User Permissions**: Role-based access control
-- **API Protection**: Authenticated API endpoints
+### **Data Protection**
+- **Student Privacy**: FERPA-compliant data handling
+- **Encryption**: TLS/SSL for all communications
+- **Access Logs**: Comprehensive audit trails
+- **Regular Updates**: Security patch management
 
 ## 🚀 Development Workflow
 
@@ -182,7 +214,8 @@ async function dbConnect() {
 1. **Node.js 18.17+** and npm/yarn
 2. **Clerk Account** for authentication
 3. **MongoDB Atlas** for database
-4. **Environment Variables** configuration
+4. **Google OAuth** credentials
+5. **Environment Variables** configuration
 
 ### **Development Commands**
 ```bash
@@ -191,6 +224,7 @@ npm run dev         # Start development server
 npm run build       # Build for production
 npm run start       # Start production server
 npm run lint        # Run ESLint
+npm run i18n:build  # Build translation files
 ```
 
 ### **Environment Configuration**
@@ -201,86 +235,89 @@ CLERK_SECRET_KEY=sk_test_...
 
 # MongoDB Atlas
 MONGODB_URI=mongodb+srv://...
-MONGODB_DB_NAME=your_database_name
+
+# Google OAuth
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+
+# i18n Configuration
+NEXT_PUBLIC_DEFAULT_LOCALE=he
+NEXT_PUBLIC_AVAILABLE_LOCALES=he,en
 ```
 
 ## 📊 Current Status
 
 ### **Completed Features** ✅
 - Project setup and configuration
-- Clerk authentication integration
-- MongoDB database connection
-- Basic UI framework setup
-- Landing page and dashboard
-- Chart components and data visualization
-- Responsive design and theming
+- Basic Next.js structure with TypeScript
+- TailwindCSS and ShadCN UI integration
+- Authentication system framework
+- Database connection setup
 
 ### **In Progress** ⏳
-- Advanced UI components
-- Enhanced dashboard features
-- Additional chart types
-- Performance optimizations
+- Page structure and routing
+- Bilingual content implementation
+- Educator dashboard framework
+- UI component development
 
 ### **Planned Features** 🔄
-- Advanced animations and effects
-- Real-time data integration
-- Enhanced project management
-- User collaboration features
-- Advanced analytics and reporting
-- **Design Enhancements**: Implement bright yellow backgrounds with light blue accents
-- **Cloud-Shaped Elements**: Add organic, cloud-like containers for content sections
-- **Educational Style**: Incorporate cheerful, learning-focused visual elements
+- Complete public pages
+- Full educator dashboard
+- Time tracking system
+- Student management tools
+- Assessment and reporting
+- Content management system
 
 ## 🎯 Use Cases
 
-### **Perfect For**
-- **Business Dashboards**: Company performance monitoring
-- **Portfolio Applications**: Project showcase and management
-- **Startup Platforms**: MVP development and testing
-- **Learning Projects**: Modern web development education
-- **Production Applications**: Real business use cases
+### **Primary Users**
+- **Parents**: Learn about the program and access resources
+- **Educators**: Manage daily tasks and track student progress
+- **Administrators**: Oversee program operations and reporting
+- **Community Members**: Get involved and support the program
 
-### **Target Audience**
-- **Developers**: Building business applications
-- **Startups**: Needing quick dashboard solutions
-- **Businesses**: Requiring portfolio management
-- **Students**: Learning full-stack development
+### **Key Scenarios**
+- **Information Discovery**: Parents researching educational options
+- **Resource Access**: Families downloading learning materials
+- **Daily Operations**: Educators tracking time and managing students
+- **Progress Monitoring**: Staff assessing student development
+- **Community Engagement**: Building partnerships and support
 
 ## 🌟 Key Benefits
 
-### **Developer Experience**
-- **Time Saving**: Weeks of setup time reduced to hours
-- **Best Practices**: Modern development patterns implemented
-- **Type Safety**: Full TypeScript coverage
-- **Documentation**: Comprehensive setup guides
+### **For the Program**
+- **Professional Image**: Modern, credible web presence
+- **Efficient Operations**: Streamlined educator workflows
+- **Data Insights**: Better tracking and reporting capabilities
+- **Community Connection**: Enhanced engagement opportunities
 
-### **Production Ready**
-- **Scalable Architecture**: Built for growth
-- **Security First**: Enterprise-grade authentication
-- **Performance Optimized**: Next.js 14 optimizations
-- **Mobile Responsive**: Works on all devices
+### **For Educators**
+- **Time Savings**: Automated tracking and reporting
+- **Better Organization**: Centralized resource management
+- **Professional Tools**: Modern digital workflow support
+- **Data Access**: Easy progress tracking and assessment
 
-### **Visual Appeal**
-- **Cheerful Design**: Bright, positive color scheme that engages users
-- **Educational Style**: Approachable design similar to learning platforms
-- **Brand Consistency**: Cohesive yellow and blue color palette throughout
-- **Modern Aesthetics**: Cloud-like elements and organic shapes for visual interest
+### **For Families**
+- **Easy Access**: Clear information about programs
+- **Resource Availability**: Downloadable learning materials
+- **Communication**: Multiple contact options
+- **Transparency**: Clear program goals and impact
 
 ## 🔮 Future Enhancements
 
 ### **Planned Improvements**
-- **Real-time Updates**: WebSocket integration
+- **Mobile App**: Native mobile application
 - **Advanced Analytics**: Machine learning insights
-- **Multi-tenant Support**: SaaS application features
-- **API Documentation**: Swagger/OpenAPI integration
-- **Testing Suite**: Jest and Cypress testing
-- **CI/CD Pipeline**: Automated deployment
+- **Parent Portal**: Individual student progress access
+- **Integration**: Connect with school management systems
+- **Video Content**: Educational video library
+- **Online Learning**: Interactive digital lessons
 
 ### **Scalability Features**
-- **Microservices**: Service-oriented architecture
-- **Caching Layer**: Redis integration
-- **CDN Integration**: Global content delivery
-- **Monitoring**: Application performance monitoring
+- **Multi-Location**: Support for multiple program sites
+- **Advanced Reporting**: Custom report builder
+- **API Access**: Third-party integrations
+- **Performance Monitoring**: Application analytics
 
 ## 📚 Learning Resources
 
@@ -290,25 +327,42 @@ MONGODB_DB_NAME=your_database_name
 - [MongoDB Atlas Guide](https://docs.atlas.mongodb.com)
 - [TailwindCSS Documentation](https://tailwindcss.com/docs)
 - [ShadCN UI Components](https://ui.shadcn.com)
+- [i18n Best Practices](https://nextjs.org/docs/app/building-your-application/routing/internationalization)
 
-### **Development Tools**
-- **Cursor**: AI-powered code editor
-- **GitHub Copilot**: AI pair programming
-- **Windsurf**: AI coding assistant
+### **Educational Resources**
+- **Bilingual Education**: Best practices for Hebrew/English
+- **Child Development**: Age-appropriate learning approaches
+- **Community Engagement**: Building educational partnerships
+- **Data Privacy**: Protecting student information
 
-## 👨‍💻 Developer Information
+## 👥 Team & Stakeholders
 
-**Created by**: Yuval Avidani - AI Builder & Speaker
-- **Website**: [yuv.ai](https://yuv.ai)
-- **Social**: [@yuvalav](https://x.com/yuvalav)
-- **LinkedIn**: [Yuval Avidani](https://www.linkedin.com/in/yuval-avidani-87081474/)
+### **Program Staff**
+- **Program Manager**: Overall program direction
+- **English Leaders**: Educational content development
+- **Coordinators**: Day-to-day operations
+- **Educators**: Classroom implementation
 
-**Project Motto**: "Fly High With YUV.AI"
+### **Partners & Supporters**
+- **Municipality of Yerucham**: Local government support
+- **Ministry of Education**: Educational oversight
+- **Funding Organizations**: Financial support
+- **Community Partners**: Local business and organization support
 
-## 📄 License
+## 📄 Legal & Compliance
 
-This project is open source and available under the [MIT License](LICENSE).
+### **Data Protection**
+- **Student Privacy**: Compliance with educational data laws
+- **GDPR Considerations**: European data protection standards
+- **Local Regulations**: Israeli educational data requirements
+- **Consent Management**: Clear user consent mechanisms
+
+### **Content Guidelines**
+- **Photo Releases**: Proper permissions for student photos
+- **Content Review**: Appropriate material for all audiences
+- **Accessibility**: WCAG compliance standards
+- **Cultural Sensitivity**: Respectful representation
 
 ---
 
-*This document serves as a comprehensive overview for AI assistants and developers to understand the NCM Business Portfolio project structure, features, and implementation details.*
+*This document serves as a comprehensive overview for developers, designers, and stakeholders to understand the English Program in Yerucham website project structure, features, and implementation requirements.*
